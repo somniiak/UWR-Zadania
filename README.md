@@ -27,3 +27,10 @@ Semestr letni 2025/2026:
 - Systemy komputerowe
 - Scala in Practice
 - O ekonomii i gospodarce inaczej (w)
+
+Semestr zimowy 2026/2027:
+- Programowanie współbieżne
+- Programowanie funkcyjne
+- Kurs projektowania aplikacji ASP.NET
+- Kurs: zaawansowane techniki w C++ i STL
+- WF (Zdrowy kręgosłup)
