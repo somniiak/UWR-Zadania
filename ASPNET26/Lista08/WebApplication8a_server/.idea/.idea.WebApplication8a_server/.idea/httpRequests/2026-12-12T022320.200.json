@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "firstName": "Jan",
+    "lastName": "Kowalski"
+  },
+  {
+    "id": 34,
+    "firstName": "Jan",
+    "lastName": "Kowalski"
+  },
+  {
+    "id": 35,
+    "firstName": "Jan",
+    "lastName": "Kowalski"
+  },
+  {
+    "id": 36,
+    "firstName": "Marek",
+    "lastName": "Bazarek"
+  },
+  {
+    "id": 37,
+    "firstName": "Aniela",
+    "lastName": "Kwarc"
+  },
+  {
+    "id": 38,
+    "firstName": "Jerzy",
+    "lastName": "Nawieży"
+  },
+  {
+    "id": 39,
+    "firstName": "Patryk",
+    "lastName": "Kapusteczeka"
+  }
+]

@@ -1,0 +1,33 @@
+@model WebApplication7b.Models.LogonModel
+
+<div style="display: grid; place-items: center;">
+    <article class="card" style="max-width: 500px">
+        <header>
+            <h4>Logowanie</h4>
+            <p class="text-light">Zaloguj się do konta.</p>
+        </header>
+        
+        <form asp-controller="Account" asp-action="Logon" method="post">
+            
+            <div asp-validation-summary="All"></div>
+            
+            <label data-field>
+                Nazwa użytkownika
+                <input asp-for="UserName" class="form-control" />
+            </label>
+            
+            <label data-field>
+                Hasło
+                <input asp-for="Password" class="form-control" />
+            </label>
+            
+            <button type="submit" class="w-100">
+                Zaloguj
+            </button>
+        </form>
+    </article>
+    
+    <a asp-controller="Account" asp-action="Register">
+        <p class="text-light">Załóż nowe konto</p>
+    </a>
+</div>

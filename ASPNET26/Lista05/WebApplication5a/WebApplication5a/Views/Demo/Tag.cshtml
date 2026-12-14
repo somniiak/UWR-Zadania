@@ -1,0 +1,32 @@
+@model DemoViewModel
+@{ ViewData["Title"] = "HTML Helpers"; }
+
+<a asp-controller="Demo" asp-action="Html">Link do tej HTML Helpers</a>
+<p></p>
+
+<form asp-controller="Demo" asp-action="Tag" method="post">
+    <label asp-for="Imie"></label>
+    <input asp-for="Imie" class="form-control" />
+    <span asp-validation-for="Imie"></span>
+
+    <label asp-for="Haslo"></label>
+    <input asp-for="Haslo" type="password" />
+
+    <label asp-for="Opis"></label>
+    <textarea asp-for="Opis" rows="4" cols="40"></textarea>
+    
+    <div>
+        <label asp-for="Ciastka"></label>
+        <input asp-for="Ciastka"/>
+    </div>
+    
+    <div>
+        <input asp-for="Plec" type="radio" value="K" /> Kobieta
+        <input asp-for="Plec" type="radio" value="M" /> Mężczyzna
+    </div>
+    
+    <label asp-for="KolorId"></label>
+    <select asp-for="KolorId" asp-items="Model.Kolory"></select>
+
+    <input type="submit" value="Zapisz" />
+</form>

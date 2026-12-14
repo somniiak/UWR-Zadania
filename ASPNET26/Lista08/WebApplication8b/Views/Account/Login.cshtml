@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+
+<h2>Logowanie</h2>
+
+@Html.ValidationSummary()
+<form method="post" action="/Account/Login">
+    @Html.AntiForgeryToken()
+
+    <label>Login:</label>
+    <input type="text" name="username">
+
+    <label>Hasło:</label>
+    <input type="password" name="password">
+
+    <button type="submit">Zaloguj</button>
+</form>
+
+</body>
+</html>

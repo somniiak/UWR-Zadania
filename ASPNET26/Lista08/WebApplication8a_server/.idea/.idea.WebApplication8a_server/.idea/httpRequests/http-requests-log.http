@@ -1,0 +1,18 @@
+GET http://localhost:5127/people
+Accept: application/json
+
+<> 2026-12-12T022320.200.json
+
+###
+POST http://localhost:5127/people
+Accept: application/json
+Content-Type: application/json
+
+{
+  "FirstName": "Patryk",
+  "LastName": "Kapusteczeka"
+}
+
+<> 2026-12-12T022318.200.json
+
+###

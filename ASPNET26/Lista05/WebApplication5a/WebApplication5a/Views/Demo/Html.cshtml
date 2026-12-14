@@ -1,0 +1,39 @@
+@model DemoViewModel
+@{ ViewData["Title"] = "HTML Helpers"; }
+
+@Html.ActionLink("Link do Tagów", "Tag", "Demo")
+<p></p>
+
+@using (Html.BeginForm("Html", "Demo", FormMethod.Post))
+{
+    @Html.LabelFor(m => m.Imie)
+    @Html.TextBoxFor(m => m.Imie, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.Imie)
+
+    @Html.LabelFor(m => m.Haslo)
+    @Html.PasswordFor(m => m.Haslo)
+
+    @Html.LabelFor(m => m.Opis)
+    @Html.TextAreaFor(m => m.Opis, 4, 40, null)
+
+    <div>
+        @Html.LabelFor(m => m.Ciastka)
+        @Html.CheckBoxFor(m => m.Ciastka)
+    </div>
+        
+    <div>
+        @Html.RadioButtonFor(m => m.Plec, "K") Kobieta
+        @Html.RadioButtonFor(m => m.Plec, "M") Mężczyzna
+    </div>
+
+    @Html.LabelFor(m => m.KolorId)
+    @Html.DropDownListFor(m => m.KolorId, Model.Kolory)
+
+    <input type="submit" value="Zapisz" />
+}
+
+<!--
+@{ var tekst = "<i>&lt;h1&gt;dklxf</i> <script>alert('xss')</script>"; }
+<p>@tekst</p>
+<p>@Html.Raw(tekst)</p>
+-->

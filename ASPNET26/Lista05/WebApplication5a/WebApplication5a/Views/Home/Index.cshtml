@@ -1,0 +1,11 @@
+@model HomeModel
+@{ ViewData["Title"] = Model.Tytul; }
+
+<ul>
+    @foreach (var z in Model.Zadania)
+    {
+        <li>
+            <a asp-controller="@z.Controller" asp-action="@z.Action">@z.Tytul</a>
+        </li>
+    }
+</ul>

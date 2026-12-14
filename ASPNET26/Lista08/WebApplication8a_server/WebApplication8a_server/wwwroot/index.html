@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>JS Client</title>
+</head>
+<body>
+
+<button id="invokeGet">GET</button>
+<button id="invokePost">POST</button>
+
+<label for="firstName">Imię:</label>
+<input type="text" id="firstName">
+
+<label for="lastName">Nazwisko:</label>
+<input type="text" id="lastName">
+
+<div>
+    <textarea id="resultArea" cols="80" rows="25"></textarea>
+</div>
+
+<script>
+    window.addEventListener('load', function () {
+        window.invokeGet.onclick = async () => {
+            var result = await fetch('/people', { method: 'GET' });
+            var resultText = await result.text();
+            window.resultArea.value = 'GET:\n' + resultText;
+        };
+        
+        window.invokePost.onclick = async () => {
+            var person = {
+                FirstName: window.firstName.value,
+                LastName: window.lastName.value
+            };
+
+            if (!person.FirstName.trim() || !person.LastName.trim()) {
+                alert('Podaj imię i nazwisko!');
+                return;
+            }
+
+            var result = await fetch('/people', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(person)
+            });
+
+            var resultText = await result.text();
+            window.resultArea.value = 'POST:\n' + resultText;
+        };
+    });
+</script>
+
+</body>
+</html>

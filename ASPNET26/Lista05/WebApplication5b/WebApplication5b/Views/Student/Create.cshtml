@@ -1,0 +1,23 @@
+@model Student
+@{ ViewData["Title"] = "Dodawanie"; }
+
+<h2>Dodawanie studenta</h2>
+
+<form asp-action="Create" method="post">
+    <div>
+        <p>Imię</p>
+        <input asp-for="Name"/>
+        <span asp-validation-for="Name"></span>
+    </div>
+
+    <div>
+        <p>Nazwisko</p>
+        <input asp-for="Surname"/>
+        <span asp-validation-for="Surname"></span>
+    </div>
+    
+    <div>
+        <input type="submit" value="Zapisz"/>
+        <a asp-action="Index">Anuluj</a>
+    </div>
+</form>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="~/lib/oat/oat.min.css" asp-append-version="true" />
+    <script src="~/lib/oat/oat.min.js" asp-append-version="true" defer></script>
+    <title>Example</title>
+</head>
+
+<body>
+<nav data-topnav>
+    <div class="row">
+        <div class="col-4 branding">
+            <a asp-controller="Home" asp-action="Index" class="button">Strona główna</a>
+        </div>
+        <div class="col-8 justify-end hstack">
+            <partial name="_LoginPartial" class="justify-end"/>
+        </div>
+    </div>
+</nav>
+
+<main style="max-width: 800px; margin: 2rem auto; padding: 1rem;">
+    @RenderBody()
+</main>
+</body>
+</html>

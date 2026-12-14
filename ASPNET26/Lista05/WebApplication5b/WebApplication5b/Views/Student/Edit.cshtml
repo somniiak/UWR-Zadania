@@ -1,0 +1,19 @@
+@model Student
+@{ ViewData["Title"] = "Edycja"; }
+
+<h2>Edycja studenta</h2>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+    <label asp-for="Name"></label>
+    <input asp-for="Name" />
+    <span asp-validation-for="Name"></span>
+
+    <label asp-for="Surname"></label>
+    <input asp-for="Surname" />
+    <span asp-validation-for="Surname"></span>
+
+    <div>
+        <input type="submit" value="Zapisz" />
+        <a asp-action="Index">Anuluj</a>
+    </div>
+</form>

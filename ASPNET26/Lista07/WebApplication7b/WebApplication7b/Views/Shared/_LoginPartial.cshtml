@@ -1,0 +1,36 @@
+@using Microsoft.AspNetCore.Identity
+@using WebApplication7b.Models
+
+@inject UserManager<ApplicationUser> UserManager
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    var user = await UserManager.GetUserAsync(User);
+    var fullName = $"{user?.FirstName} {user?.LastName}".Trim();
+    var displayName = string.IsNullOrWhiteSpace(fullName) ? User.Identity.Name : fullName;
+
+    <ot-dropdown>
+        <button popovertarget="account-menu" class="outline">
+            @displayName
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+        <menu popover id="account-menu">
+            <form asp-controller="Account" asp-action="Logoff" method="post">
+                <button role="menuitem" class="ghost">Logout</button>
+            </form>
+        </menu>
+    </ot-dropdown>
+}
+else
+{
+    <menu class="buttons">
+        <li><button class="outline">
+            <a asp-controller="Account" asp-action="Register">Zarejestruj</a>
+        </button></li>
+        <li><button class="outline">
+            <a asp-controller="Account" asp-action="Logon">Zaloguj</a>
+        </button></li>
+    </menu>
+    
+
+}

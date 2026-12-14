@@ -1,0 +1,27 @@
+@model List<WebApplication5b.Models.Student>
+@{ ViewData["Title"] = "Studenci"; }
+
+<table style="padding: 5em">
+    <thead>
+    <tr>
+        <th>Id</th>
+        <th>Imię</th>
+        <th>Nazwisko</th>
+        <th>Edytuj</th>
+        <th>Usuń</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.Id</td>
+            <td>@s.Name</td>
+            <td>@s.Surname</td>
+            <td><a href="@Url.Action("Edit", new { id = s.Id })">|=></a></td>
+            <td><a href="@Url.Action("Delete", new { id = s.Id })">|#|</a></td>
+        </tr>
+    }
+    </tbody>
+
+</table>

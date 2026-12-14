@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Index</title>
+</head>
+<body>
+
+<p>Zalogowano jako: @User.Identity?.Name</p>
+
+<form method="post" action="/Account/Logout">
+    @Html.AntiForgeryToken()
+    <button type="submit">Wyloguj</button>
+</form>
+
+<button id="invokeGet">GET</button>
+
+<div>
+    <textarea id="resultArea" cols="80" rows="25"></textarea>
+</div>
+
+<script>
+        window.addEventListener('load', function () {
+            window.invokeGet.onclick = async () => {
+                var result = await fetch('/api/Person', {
+                    method: 'GET',
+                    credentials: 'same-origin'
+                });
+
+                var resultText = await result.text();
+
+                window.resultArea.value = resultText;
+            };
+        });
+    </script>
+
+</body>
+</html>

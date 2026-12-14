@@ -1,0 +1,54 @@
+@model WebApplication7c.Models.RegisterModel
+
+<div style="display: grid; place-items: center;">
+    <article class="card" style="max-width: 500px">
+        <header>
+            <h4>Rejestracja</h4>
+            <p class="text-light">Załóż nowe konto.</p>
+        </header>
+
+        <form asp-controller="Account" asp-action="Register" method="post">
+            
+            <div asp-validation-summary="All"></div>
+
+            <label data-field>
+                Nazwa użytkownika
+                <input asp-for="UserName" class="form-control"/>
+            </label>
+
+            <label data-field>
+                Email
+                <input asp-for="Email" class="form-control"/>
+            </label>
+
+            <label data-field>
+                Imię (opcjonalne)
+                <input asp-for="FirstName" class="form-control"/>
+            </label>
+
+
+            <label data-field>
+                Nazwisko (opcjonalne)
+                <input asp-for="LastName" class="form-control"/>
+            </label>
+
+            <label data-field>
+                Hasło
+                <input asp-for="Password" class="form-control"/>
+            </label>
+
+            <label data-field>
+                Powtórz hasło
+                <input asp-for="ConfirmPassword" class="form-control"/>
+            </label>
+
+            <button type="submit" class="w-100">
+                Zarejestruj
+            </button>
+        </form>
+    </article>
+    
+    <a asp-controller="Account" asp-action="Logon">
+        <p class="text-light">Posiadam już konto</p>
+    </a>
+</div>

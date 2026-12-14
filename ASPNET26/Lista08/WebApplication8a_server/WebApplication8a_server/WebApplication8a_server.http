@@ -1,0 +1,17 @@
+@WebApplication8a_HostAddress = http://localhost:5127
+
+GET {{WebApplication8a_HostAddress}}/people
+Accept: application/json
+
+###
+
+POST {{WebApplication8a_HostAddress}}/people
+Accept: application/json
+Content-Type: application/json
+
+{
+  "FirstName": "Patryk",
+  "LastName": "Kapusteczeka"
+}
+
+###
