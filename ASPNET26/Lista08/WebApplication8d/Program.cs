@@ -11,8 +11,6 @@ builder.Services.AddOpenApi();
 var app = builder.Build();
 
 app.MapOpenApi();
-app.UseDefaultFiles();
-app.UseStaticFiles();
 
 using (var scope = app.Services.CreateScope())
 {
